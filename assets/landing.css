@@ -38,7 +38,7 @@
 .site-hero {
   padding: clamp(4.4rem, 9vw, 8rem) 0 clamp(3.6rem, 7vw, 6.4rem);
   background: linear-gradient(90deg, #101113 7%, #101113ed 30%, #10111370 66%, #10111322),
-    url('lubri-hero.webp') center 50% / cover no-repeat, #242326;
+    url('lubri-local-portada.webp') center 50% / cover no-repeat, #242326;
 }
 .site-label { color: #ff9a62; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: .78rem; }
 .site-hero h1 { margin: .75rem 0 1rem; font-size: clamp(3.2rem, 7vw, 6.75rem); letter-spacing: -.075em; line-height: .96; }
@@ -74,7 +74,7 @@
   .site-hero {
     padding: 8rem 0 1.45rem;
     background: linear-gradient(0deg, #101113 0%, #101113f5 26%, #10111372 69%, #10111316),
-      url('lubri-hero.webp') 69% top / auto 100% no-repeat, #151619;
+      url('lubri-local-portada.webp') 50% top / auto 100% no-repeat, #151619;
   }
   .site-hero h1 { font-size: clamp(2.75rem, 11vw, 4.5rem); }
   .site-hero .site-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
@@ -137,7 +137,7 @@
 .site-hero {
   text-align: center;
   padding: clamp(4.5rem, 10vw, 9rem) 0 clamp(3.5rem, 7vw, 6.5rem);
-  background: linear-gradient(0deg, #101113f7, #10111362 72%), url('lubri-hero.webp') 62% center / cover no-repeat, #242326;
+  background: linear-gradient(0deg, #101113f7, #10111362 72%), url('lubri-local-portada.webp') 50% center / cover no-repeat, #242326;
 }
 .site-hero h1 { margin: .75rem auto 0; font-size: clamp(3rem, 8vw, 7rem); }
 .site-hero h1::after { content: ''; display: block; width: 4.5rem; height: 4px; margin: 1.4rem auto; border-radius: 4px; background: var(--site-accent); }
