@@ -420,12 +420,13 @@ input,select,textarea,button{font-family:'DM Sans',sans-serif;}
         <article class="vehicle-card">
           <div class="vehicle-card-top">
             <h3>Fiat</h3>
-            <p>Palio · Grand Siena · Siena · Punto</p>
+            <p>Cronos · Palio · Grand Siena · Siena · Punto</p>
             <img src="assets/vehiculos/fiat.webp" alt="" width="760" height="510" loading="lazy" draggable="false">
           </div>
           <div class="vehicle-card-body">
             <h4>Cambio de aceite y filtros</h4>
             <ul class="vehicle-models" aria-label="Cotizar por modelo">
+            <li><a href="#cotizar" data-brand="Fiat" data-model="Cronos 1.3" onclick="selectQuoteVehicle(this)"><strong>Cronos 1.3</strong><span>$78.452 <span aria-hidden="true">→</span></span></a></li>
             <li><a href="#cotizar" data-brand="Fiat" data-model="Palio" onclick="selectQuoteVehicle(this)"><strong>Palio</strong><span>Consultar <span aria-hidden="true">→</span></span></a></li>
             <li><a href="#cotizar" data-brand="Fiat" data-model="Grand Siena" onclick="selectQuoteVehicle(this)"><strong>Grand Siena</strong><span>Consultar <span aria-hidden="true">→</span></span></a></li>
             <li><a href="#cotizar" data-brand="Fiat" data-model="Siena" onclick="selectQuoteVehicle(this)"><strong>Siena</strong><span>Consultar <span aria-hidden="true">→</span></span></a></li>
@@ -437,15 +438,16 @@ input,select,textarea,button{font-family:'DM Sans',sans-serif;}
         <article class="vehicle-card">
           <div class="vehicle-card-top">
             <h3>Volkswagen</h3>
-            <p>Gol Trend · Fox · Saveiro · up!</p>
+            <p>Gol · Suran · Fox · Saveiro · up!</p>
             <img src="assets/vehiculos/volkswagen.webp" alt="" width="760" height="510" loading="lazy" draggable="false">
           </div>
           <div class="vehicle-card-body">
             <h4>Cambio de aceite y filtros</h4>
             <ul class="vehicle-models" aria-label="Cotizar por modelo">
-            <li><a href="#cotizar" data-brand="Volkswagen" data-model="Gol Trend" onclick="selectQuoteVehicle(this)"><strong>Gol Trend</strong><span>Consultar <span aria-hidden="true">→</span></span></a></li>
-            <li><a href="#cotizar" data-brand="Volkswagen" data-model="Fox" onclick="selectQuoteVehicle(this)"><strong>Fox</strong><span>Consultar <span aria-hidden="true">→</span></span></a></li>
-            <li><a href="#cotizar" data-brand="Volkswagen" data-model="Saveiro" onclick="selectQuoteVehicle(this)"><strong>Saveiro</strong><span>Consultar <span aria-hidden="true">→</span></span></a></li>
+            <li><a href="#cotizar" data-brand="Volkswagen" data-model="Gol" onclick="selectQuoteVehicle(this)"><strong>Gol</strong><span>$76.272 <span aria-hidden="true">→</span></span></a></li>
+            <li><a href="#cotizar" data-brand="Volkswagen" data-model="Suran" onclick="selectQuoteVehicle(this)"><strong>Suran</strong><span>$76.272 <span aria-hidden="true">→</span></span></a></li>
+            <li><a href="#cotizar" data-brand="Volkswagen" data-model="Fox" onclick="selectQuoteVehicle(this)"><strong>Fox</strong><span>$76.272 <span aria-hidden="true">→</span></span></a></li>
+            <li><a href="#cotizar" data-brand="Volkswagen" data-model="Saveiro" onclick="selectQuoteVehicle(this)"><strong>Saveiro</strong><span>$76.272 <span aria-hidden="true">→</span></span></a></li>
             <li><a href="#cotizar" data-brand="Volkswagen" data-model="up!" onclick="selectQuoteVehicle(this)"><strong>up!</strong><span>Consultar <span aria-hidden="true">→</span></span></a></li>
             </ul>
             <button class="site-action vehicle-turn" onclick="go('pgClient')">Pedir turno <span aria-hidden="true">→</span></button>
@@ -497,7 +499,34 @@ input,select,textarea,button{font-family:'DM Sans',sans-serif;}
             <li><a href="#cotizar" data-brand="Toyota" data-model="Etios" onclick="selectQuoteVehicle(this)"><strong>Etios</strong><span>Consultar <span aria-hidden="true">→</span></span></a></li>
             <li><a href="#cotizar" data-brand="Toyota" data-model="Yaris" onclick="selectQuoteVehicle(this)"><strong>Yaris</strong><span>Consultar <span aria-hidden="true">→</span></span></a></li>
             <li><a href="#cotizar" data-brand="Toyota" data-model="Corolla" onclick="selectQuoteVehicle(this)"><strong>Corolla</strong><span>Consultar <span aria-hidden="true">→</span></span></a></li>
-            <li><a href="#cotizar" data-brand="Toyota" data-model="Hilux" onclick="selectQuoteVehicle(this)"><strong>Hilux</strong><span>Consultar <span aria-hidden="true">→</span></span></a></li>
+            <li><a href="#cotizar" data-brand="Toyota" data-model="Hilux desde 2016" data-service="Kit de filtros" onclick="selectQuoteVehicle(this)"><strong>Hilux desde 2016 · Kit de 4 filtros</strong><span>$194.179 <span aria-hidden="true">→</span></span></a></li>
+            <li><a href="#cotizar" data-brand="Toyota" data-model="Hilux hasta 2015" data-service="Kit de filtros" onclick="selectQuoteVehicle(this)"><strong>Hilux hasta 2015 · Kit completo de filtros</strong><span>$153.179 <span aria-hidden="true">→</span></span></a></li>
+            </ul>
+            <button class="site-action vehicle-turn" onclick="go('pgClient')">Pedir turno <span aria-hidden="true">→</span></button>
+          </div>
+        </article>
+        <article class="vehicle-card">
+          <div class="vehicle-card-top">
+            <h3>Renault</h3>
+            <p>Clio 1.2</p>
+          </div>
+          <div class="vehicle-card-body">
+            <h4>Cambio de aceite y filtros</h4>
+            <ul class="vehicle-models" aria-label="Cotizar por modelo">
+            <li><a href="#cotizar" data-brand="Renault" data-model="Clio 1.2" data-service="Cambio de aceite y filtros" onclick="selectQuoteVehicle(this)"><strong>Clio 1.2</strong><span>$69.820 <span aria-hidden="true">→</span></span></a></li>
+            </ul>
+            <button class="site-action vehicle-turn" onclick="go('pgClient')">Pedir turno <span aria-hidden="true">→</span></button>
+          </div>
+        </article>
+        <article class="vehicle-card">
+          <div class="vehicle-card-top">
+            <h3>Peugeot</h3>
+            <p>Partner diésel</p>
+          </div>
+          <div class="vehicle-card-body">
+            <h4>Aceite y filtros de aceite, aire y gasoil</h4>
+            <ul class="vehicle-models" aria-label="Cotizar por modelo">
+            <li><a href="#cotizar" data-brand="Peugeot" data-model="Partner diésel" data-service="Cambio de aceite y filtros" onclick="selectQuoteVehicle(this)"><strong>Partner diésel</strong><span>$135.212 <span aria-hidden="true">→</span></span></a></li>
             </ul>
             <button class="site-action vehicle-turn" onclick="go('pgClient')">Pedir turno <span aria-hidden="true">→</span></button>
           </div>
@@ -551,6 +580,7 @@ input,select,textarea,button{font-family:'DM Sans',sans-serif;}
               <option>Cambio de aceite y filtros</option>
               <option>Cambio de aceite</option>
               <option>Cambio de filtros</option>
+              <option>Kit de filtros</option>
               <option>Necesito asesoramiento</option>
             </select>
           </label>
@@ -861,6 +891,7 @@ function selectQuoteVehicle(link) {
   }
   fields.brand.value = link.dataset.brand;
   fields.model.value = link.dataset.model;
+  if (link.dataset.service) fields.service.value = link.dataset.service;
   showQuoteStep(false);
   saveQuoteDraft(form);
 }
