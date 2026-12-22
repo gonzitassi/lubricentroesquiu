@@ -430,6 +430,8 @@ tr:hover td{background:rgba(255,255,255,.035);}
   .admin-entry-card h1{font-size:2.15rem;}
   .stats{gap:.55rem;}
 }
+.cotizador-frame{width:100%;height:calc(100dvh - 160px);min-height:520px;border:1px solid #2b4262;border-radius:15px;background:#061329;display:block}
+@media(max-width:760px){.cotizador-frame{height:calc(100dvh - 135px);min-height:430px;border-radius:10px}}
 </style>
 </head>
 <body>
@@ -503,6 +505,7 @@ tr:hover td{background:rgba(255,255,255,.035);}
     <button class="tab" onclick="aTab(this,'tTurnos')">📅 Turnos</button>
     <button class="tab" onclick="aTab(this,'tClientes')">👥 Clientes</button>
     <button class="tab" onclick="aTab(this,'tRecord')">🔔 Recordatorios</button>
+    <button class="tab" onclick="aTab(this,'tQuote')">🧾 Cotizador</button>
     <button class="tab" onclick="aTab(this,'tConfig')">⚙️ Config</button>
   </div>
   <div class="content">
@@ -519,6 +522,7 @@ tr:hover td{background:rgba(255,255,255,.035);}
     <div id="tTurnos" style="display:none"></div>
     <div id="tClientes" style="display:none"></div>
     <div id="tRecord" style="display:none"></div>
+    <div id="tQuote" style="display:none"></div>
     <div id="tConfig" style="display:none"></div>
   </div>
 </div>
@@ -1020,7 +1024,7 @@ async function logoutAdmin() {
     await auth.signOut();
     AppState.apply({clients:[],appointments:[],services:[],notified:{}});
     document.querySelectorAll(".overlay").forEach(el => el.classList.remove("open"));
-    ["tDash","tTurnos","tClientes","tRecord","tConfig"].forEach(id => document.getElementById(id).textContent = "");
+    ["tDash","tTurnos","tClientes","tRecord","tQuote","tConfig"].forEach(id => document.getElementById(id).textContent = "");
     go("pgLanding"); toast("Sesión cerrada", "success");
   } catch(error) { toast(Lubri.message(error), "error"); }
 }
@@ -1054,16 +1058,38 @@ function renderAdmin() {
     t.classList.remove("active");
     if(i === 0) t.classList.add("active");
   });
-  ["tTurnos","tClientes","tRecord","tConfig"].forEach(id =>
+  ["tTurnos","tClientes","tRecord","tQuote","tConfig"].forEach(id =>
     document.getElementById(id).style.display = "none");
   document.getElementById("tDash").style.display = "block";
   drawTab("tDash");
 }
 
+// The quote module is instantiated only inside the existing authenticated admin.
+window.lubriQuoteSession = () => {
+  const user = auth.currentUser;
+  return user?.email?.toLowerCase() === ADMIN_AUTH_EMAIL.toLowerCase() &&
+    document.getElementById("pgAdmin").classList.contains("active")
+      ? (user.uid || user.email.toLowerCase()) : null;
+};
+function clearCotizador() {
+  document.getElementById("tQuote").replaceChildren();
+}
+function drawCotizador() {
+  if (!window.lubriQuoteSession()) { clearCotizador(); return; }
+  const host = document.getElementById("tQuote");
+  if (host.querySelector("iframe")) return;
+  const frame = document.createElement("iframe");
+  frame.title = "Cotizador de services";
+  frame.src = "assets/cotizador/index.html";
+  frame.allow = "clipboard-write";
+  frame.className = "cotizador-frame";
+  host.append(frame);
+}
+
 function aTab(btn, id) {
   document.querySelectorAll("#adminTabs .tab").forEach(t => t.classList.remove("active"));
   btn.classList.add("active");
-  ["tDash","tTurnos","tClientes","tRecord","tConfig"].forEach(x =>
+  ["tDash","tTurnos","tClientes","tRecord","tQuote","tConfig"].forEach(x =>
     document.getElementById(x).style.display = "none");
   document.getElementById(id).style.display = "block";
   drawTab(id);
@@ -1076,6 +1102,7 @@ function reDrawCur() {
     "📅 Turnos": "tTurnos",
     "👥 Clientes": "tClientes",
     "🔔 Recordatorios": "tRecord",
+    "🧾 Cotizador": "tQuote",
     "⚙️ Config": "tConfig"
   };
   drawTab(m[a?.textContent?.trim()] || "tDash");
@@ -1086,6 +1113,7 @@ function drawTab(id) {
   if(id === "tTurnos") drawTurnos();
   if(id === "tClientes") drawClientes();
   if(id === "tRecord") drawRecord();
+  if(id === "tQuote") drawCotizador();
   if(id === "tConfig") drawConfig();
 }
 
@@ -2166,7 +2194,10 @@ async function delSvc(id) {
 (async () => {
   document.getElementById("appLoader").style.display = "none";
   auth.onAuthStateChanged(user => {
-    if(!user && document.getElementById("pgAdmin").classList.contains("active")) go("pgLanding");
+    if(user?.email?.toLowerCase() !== ADMIN_AUTH_EMAIL.toLowerCase()) {
+      clearCotizador();
+      if(document.getElementById("pgAdmin").classList.contains("active")) go("pgLanding");
+    }
   });
   go("pgLanding");
 })();
