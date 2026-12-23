@@ -6,7 +6,7 @@ http.createServer((req,res)=>{
   const target=path.resolve(root,file);
   if(!target.startsWith(root+path.sep)||!fs.existsSync(target)||!fs.statSync(target).isFile()){res.writeHead(404);res.end();return;}
   let content=fs.readFileSync(target);
-  if(file.endsWith('.html')){
+  if(file==='index.html'||file==='admin.html'){
     content=content.toString().replace(/<script src="https:\/\/www\.gstatic\.com\/firebasejs\/[^\"]+"><\/script>/g,'');
     content=content.replace('<head>','<head>\n<script src="tests/browser-fixture.js"></script>');
   }

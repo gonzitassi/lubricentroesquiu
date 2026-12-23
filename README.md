@@ -70,3 +70,22 @@ Los datos de la simulación se guardan en `sessionStorage` de esa pestaña, sepa
 ## Publicación
 
 El sitio existente se publica desde GitHub Pages. Los cambios en el código no ejecutan migraciones ni restauraciones: esas acciones requieren intervención explícita dentro del administrador. Mantener juntos los dos HTML y `assets/system.js` al publicar o revertir una versión.
+
+### Cotizador privado en el administrador
+
+La pestaña **Cotizador**, junto a Recordatorios, carga el cotizador sólo dentro
+de la sesión de administración existente. El módulo no crea ni cambia
+colecciones de Firebase. Los borradores, historial, fichas y el catálogo
+importado se guardan localmente, separados por usuario y navegador.
+
+1. Entrar al administrador con el usuario habitual.
+2. Abrir Cotizador → Importar catálogo privado → Cargar archivo JSON.
+3. Seleccionar el archivo privado de Esquiú (formato `esquiu-cotizador-v1`).
+   El inventario (precios y existencias internas) no está incluido en el
+   repositorio público ni se envía a un servidor.
+4. Confirmar compatibilidad y precios; se puede editar cada importe y agregar
+   mano de obra opcional. Copiar imagen, descargar PDF o copiar texto para
+   WhatsApp. Los datos de referencia no están sincronizados en vivo con ALEGON.
+
+El historial del sitio de prueba anterior vive en un origen web diferente;
+no se transfiere automáticamente. El sitio anterior se conserva intacto.
