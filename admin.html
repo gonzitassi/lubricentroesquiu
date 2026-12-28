@@ -1071,6 +1071,15 @@ window.lubriQuoteSession = () => {
     document.getElementById("pgAdmin").classList.contains("active")
       ? (user.uid || user.email.toLowerCase()) : null;
 };
+// Read a single protected catalog document using the existing admin session.
+window.lubriQuoteLoad = async () => {
+  const session = window.lubriQuoteSession();
+  if (!session) throw new Error("Sesión administrativa requerida");
+  const snapshot = await db.collection("quoteCatalog").doc("active").get({source:"server"});
+  if (window.lubriQuoteSession() !== session) throw new Error("La sesión cambió");
+  if (!snapshot.exists) return null;
+  return snapshot.data().payload;
+};
 function clearCotizador() {
   document.getElementById("tQuote").replaceChildren();
 }
