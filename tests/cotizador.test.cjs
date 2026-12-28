@@ -29,3 +29,17 @@ test('PDF generator retains both logo and Chad and generates a valid PDF signatu
  const q={date:'22/12/2026',vehicle:'Auto ficticio',items:[{desc:'Filtro ficticio',qty:1,price:100}],subtotal:100,labor:0,discount:0,total:100};
  const pdf=Buffer.from(global.EsquiuPdf.createPdf(q,logos));assert.equal(pdf.subarray(0,8).toString(),'%PDF-1.4');assert.match(pdf.toString('latin1'),/\/Im1 Do Q/);assert.match(pdf.toString('latin1'),/\/Im2 Do Q/);
 });
+
+test('cloud catalog reads only active protected document and requires the same admin session',async()=>{
+ const html=fs.readFileSync(path.join(__dirname,'../admin.html'),'utf8');
+ const source=html.match(/window\.lubriQuoteLoad = async \(\) => \{[\s\S]+?\n\};/)[0];
+ let session='admin-uid', calls=0, exists=true, changeSession=false;
+ const context={window:{lubriQuoteSession:()=>session},db:{collection(name){
+  assert.equal(name,'quoteCatalog');calls++;return {doc(id){assert.equal(id,'active');return {async get(options){assert.equal(options.source,'server');if(changeSession)session=null;return {exists,data:()=>({payload:JSON.stringify(fixture())})}}}}};
+ }}};
+ vm.runInNewContext(source,context);
+ assert.deepEqual(JSON.parse(await context.window.lubriQuoteLoad()),fixture());
+ exists=false;assert.equal(await context.window.lubriQuoteLoad(),null);
+ session=null;await assert.rejects(context.window.lubriQuoteLoad(),/Sesión administrativa/);assert.equal(calls,2);
+ session='admin-uid';changeSession=true;await assert.rejects(context.window.lubriQuoteLoad(),/sesión cambió/);
+});
