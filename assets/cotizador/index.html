@@ -39,7 +39,7 @@
 <main class="shell"><div class="content">
 <div class="heading"><div><h1>Cotizador</h1><p>Prepará un presupuesto de service en minutos.</p></div><button class="btn btn-out" id="newQuote">+ Nueva cotización</button></div>
 <details class="stock-status"><summary><span class="status-dot"></span> Precios y stock de ALEGON · Excel</summary><div class="stock-detail"><span><b id="catalogCount">0</b> artículos · <b id="stockTotal">0</b> unidades · <b id="availableCount">0</b> con stock positivo.</span> <span>Datos provisionales de la planilla; no hay sincronización en vivo. Confirmar disponibilidad y precios.</span></div></details>
-<details id="catalogImportDetails" class="stock-status"><summary>Importar catálogo privado</summary><div class="stock-detail"><p id="catalogStatus" role="status"></p><input id="catalogFile" type="file" accept=".json,application/json" hidden><button id="catalogFileBtn" class="btn btn-out">Cargar archivo JSON</button><small>Se guarda en este navegador. No se publica ni modifica ALEGON o Firebase.</small></div></details><div class="mobile-nav"><button class="btn btn-out" id="mHistory">Historial</button><button class="btn btn-primary" id="mQuote">Ver presupuesto</button></div>
+<details id="catalogImportDetails" class="stock-status"><summary>Catálogo privado · Firebase</summary><div class="stock-detail"><p id="catalogStatus" role="status"></p><input id="catalogFile" type="file" accept=".json,application/json" hidden><button id="catalogFileBtn" class="btn btn-out">Cargar archivo JSON</button><small>La importación manual es solo una alternativa local cuando el catálogo central no está disponible. No modifica ALEGON ni Firebase.</small></div></details><div class="mobile-nav"><button class="btn btn-out" id="mHistory">Historial</button><button class="btn btn-primary" id="mQuote">Ver presupuesto</button></div>
 <div class="workgrid">
 <section class="panel" id="catalogPanel">
 <div class="panel-head choose-head"><div class="panel-title"><h2>Buscá el service</h2></div><div class="mode-tabs" role="tablist" aria-label="Tipo de búsqueda"><button id="tabVehicles" role="tab" aria-selected="true" aria-controls="vehicleTab" class="mode-tab active">Por vehículo</button><button id="tabProducts" role="tab" aria-selected="false" aria-controls="productTab" class="mode-tab">Por producto</button></div></div>
@@ -72,17 +72,28 @@
 
 <script src="quote-data.js"></script><script src="quote-pdf.js"></script>
 <script>
-(() => {
+(async () => {
 const $=id=>document.getElementById(id);
 let userKey;
 try { userKey=window.parent!==window && window.parent.lubriQuoteSession?.(); } catch (_) {}
 if(!userKey)return;
-$('authRequired').hidden=true;$('quoteLayout').hidden=false;
+$('authRequired').textContent='Cargando catálogo privado…';
 const storageKey=k=>'lubriapp.quote.'+userKey+'.'+k;
 const readLocal=(k,fallback)=>{try{return JSON.parse(localStorage.getItem(storageKey(k)))??fallback}catch{return fallback}};
 const emptyCatalog={format:'esquiu-cotizador-v1',inventory:[],presets:[]};
 let privateBundle;
 try{privateBundle=EsquiuQuoteData.validate(readLocal('catalog',emptyCatalog))}catch{privateBundle=emptyCatalog}
+let central=false, cloudError=false;
+try {
+ const load=window.parent.lubriQuoteLoad;
+ if(typeof load==='function'){
+  const payload=await Promise.race([load(),new Promise((_,reject)=>setTimeout(()=>reject(Error('Tiempo de espera agotado')),8000))]);
+  if(payload!==null){privateBundle=EsquiuQuoteData.validate(JSON.parse(payload));central=true;}
+ }
+}catch(_){cloudError=true;}
+if(window.parent.lubriQuoteSession?.()!==userKey)return;
+$('authRequired').hidden=true;$('quoteLayout').hidden=false;
+
 $('catalogFile').addEventListener('change',async e=>{
  const file=e.target.files?.[0];if(!file)return;
  try{
@@ -93,8 +104,9 @@ $('catalogFile').addEventListener('change',async e=>{
  }catch(err){toast('No se importó el catálogo: '+err.message);e.target.value=''}
 });
 $('catalogFileBtn').onclick=()=>$('catalogFile').click();
-$('catalogStatus').textContent=privateBundle.inventory.length?'Catálogo local cargado: '+privateBundle.inventory.length+' artículos':'Cargá el archivo privado de Esquiú para consultar las fichas, precios y stock. También podés cotizar manualmente.';
-$('catalogImportDetails').open=!privateBundle.inventory.length;
+$('catalogStatus').textContent=central?'Catálogo central de Firebase: '+privateBundle.inventory.length+' artículos · '+privateBundle.presets.length+' fichas.':(cloudError?'No se pudo conectar a Firebase. ':'')+(privateBundle.inventory.length?'Catálogo local de respaldo: '+privateBundle.inventory.length+' artículos':'Cargá el archivo privado de Esquiú o cotizá manualmente.');
+$('catalogImportDetails').open=true;
+$('catalogFileBtn').hidden=central;
 
 
 function showMode(mode,focus=false){const vehicles=mode==='vehicles';$('vehicleTab').hidden=!vehicles;$('productTab').hidden=vehicles;for(const [id,active] of [['tabVehicles',vehicles],['tabProducts',!vehicles]]){$(id).classList.toggle('active',active);$(id).setAttribute('aria-selected',String(active))}if(focus)(vehicles?$('presetSearch'):$('search')).focus()}
