@@ -30,6 +30,7 @@
 @media(max-width:780px){.content{padding:12px 4px 24px}.app-header-inner{padding:4px}.main-nav{justify-content:center;width:100%}.heading h1{font-size:25px}}
 }
 </style>
+<link rel="stylesheet" href="quote-ui.css?v=20261230">
 </head>
 <body><p id="authRequired" style="padding:20px">Ingresá al administrador de LubriApp para usar el cotizador.</p><div class="layout" id="quoteLayout" hidden>
 <header class="app-header">
@@ -37,16 +38,16 @@
   <button class="nav-btn active" data-nav="quote">Cotizador</button><button class="nav-btn" data-nav="history">Historial</button><button class="nav-btn" data-nav="stock">Stock</button></nav></div>
 </header>
 <main class="shell"><div class="content">
-<div class="heading"><div><h1>Cotizador</h1><p>Prepará un presupuesto de service en minutos.</p></div><button class="btn btn-out" id="newQuote">+ Nueva cotización</button></div>
-<details class="stock-status"><summary><span class="status-dot"></span> Precios y stock de ALEGON · Excel</summary><div class="stock-detail"><span><b id="catalogCount">0</b> artículos · <b id="stockTotal">0</b> unidades · <b id="availableCount">0</b> con stock positivo.</span> <span>Datos provisionales de la planilla; no hay sincronización en vivo. Confirmar disponibilidad y precios.</span></div></details>
-<details id="catalogImportDetails" class="stock-status"><summary>Catálogo privado · Firebase</summary><div class="stock-detail"><p id="catalogStatus" role="status"></p><input id="catalogFile" type="file" accept=".json,application/json" hidden><button id="catalogFileBtn" class="btn btn-out">Cargar archivo JSON</button><small>La importación manual es solo una alternativa local cuando el catálogo central no está disponible. No modifica ALEGON ni Firebase.</small></div></details><div class="mobile-nav"><button class="btn btn-out" id="mHistory">Historial</button><button class="btn btn-primary" id="mQuote">Ver presupuesto</button></div>
+<div class="heading"><div><h1>Cotizador</h1><p>Elegí un vehículo o buscá artículos por código.</p></div><button class="btn btn-out" id="newQuote">+ Nueva cotización</button></div>
+<div class="data-bar" id="catalogDataBar" data-central="false"><details class="stock-status"><summary>Precios y stock de ALEGON · Excel</summary><div class="stock-detail"><span><b id="catalogCount">0</b> artículos · <b id="stockTotal">0</b> unidades · <b id="availableCount">0</b> con stock positivo.</span> <span>Datos provisionales de la planilla; no hay sincronización en vivo. Confirmar disponibilidad y precios.</span></div></details>
+<details id="catalogImportDetails" class="stock-status"><summary><span class="status-dot" aria-hidden="true"></span><span id="catalogSummary">Catálogo privado · Firebase</span></summary><div class="stock-detail"><p id="catalogStatus" role="status"></p><input id="catalogFile" type="file" accept=".json,application/json" hidden><button id="catalogFileBtn" class="btn btn-out">Cargar archivo JSON</button><small>La importación manual es solo una alternativa local cuando el catálogo central no está disponible. No modifica ALEGON ni Firebase.</small></div></details></div><div class="mobile-nav"><button class="btn btn-out" id="mHistory">Historial</button><button class="btn btn-primary" id="mQuote">Ver presupuesto</button></div>
 <div class="workgrid">
 <section class="panel" id="catalogPanel">
 <div class="panel-head choose-head"><div class="panel-title"><h2>Buscá el service</h2></div><div class="mode-tabs" role="tablist" aria-label="Tipo de búsqueda"><button id="tabVehicles" role="tab" aria-selected="true" aria-controls="vehicleTab" class="mode-tab active">Por vehículo</button><button id="tabProducts" role="tab" aria-selected="false" aria-controls="productTab" class="mode-tab">Por producto</button></div></div>
 <div id="vehicleTab" role="tabpanel" aria-labelledby="tabVehicles">
-<section class="preset-wrap"><label for="presetSearch" class="label">¿Qué vehículo querés cotizar?</label><div class="search-wrap preset-search"><span class="search-ico" aria-hidden="true">⌕</span><input id="presetSearch" class="field" type="search" placeholder="Ej.: Cronos, Clio, Hilux…" aria-label="Buscar service por modelo"></div><div class="preset-head"><h3>Services disponibles</h3><span id="presetCount">0 fichas</span></div><div id="presetGrid" class="preset-grid"></div><div id="presetNotice" class="preset-ref" hidden></div></section>
+<section class="preset-wrap"><label for="presetSearch" class="label">¿Qué vehículo querés cotizar?</label><div class="search-wrap preset-search"><span class="search-ico" aria-hidden="true">⌕</span><input id="presetSearch" class="field" type="search" placeholder="Ej.: Cronos, Clio, Hilux…" aria-label="Buscar service por modelo"></div><div class="preset-head"><h3>Catálogo de vehículos</h3><span id="presetCount" role="status">0 vehículos</span></div><div class="gallery-filters" aria-label="Filtrar vehículos"><button class="gallery-filter" type="button" data-gallery-filter="all" aria-pressed="true">Todos</button><button class="gallery-filter" type="button" data-gallery-filter="ready" aria-pressed="false">Con ficha</button><button class="gallery-filter" type="button" data-gallery-filter="pending" aria-pressed="false">Por completar</button></div><div id="presetGrid" class="preset-grid"></div><div id="presetNotice" class="preset-ref" hidden></div></section>
 <div class="vehicle-action"><button class="btn btn-out" id="vehicleSearch">Otro vehículo</button><button class="btn btn-plain" id="savedKits">Mis fichas guardadas</button></div>
-<p class="compat-note">Confirmá año, motor y compatibilidad antes de realizar el service.</p>
+<p class="compat-note">Imágenes ilustrativas. Confirmá año, motor, aplicación de filtros y precios antes de realizar el service.</p>
 </div>
 <div id="productTab" role="tabpanel" aria-labelledby="tabProducts" hidden>
 <div class="panel-head product-head"><div class="panel-title"><h2>Buscar artículos</h2><span id="foundLabel">0 resultados</span></div><div id="vehicleContext" class="vehicle-context" hidden></div><div class="search-wrap"><span class="search-ico" aria-hidden="true">⌕</span><input id="search" autocomplete="off" placeholder="Código, marca o descripción"><span class="key">/</span></div><details class="filter-details"><summary>Filtrar por marca o disponibilidad</summary><div class="filters"><select id="brandFilter" class="select" aria-label="Marca"><option value="">Todas las marcas</option></select><select id="stockFilter" class="select" aria-label="Estado de stock"><option value="">Todos los estados</option><option value="positive">Cantidad positiva</option><option value="review">Por validar</option><option value="none">Sin stock o saldo negativo</option></select></div></details></div>
@@ -61,7 +62,7 @@
 <p class="subtext">Los precios son editables. Guardado local en este navegador.</p>
 </div></div></section>
 </div></div></main></div>
-<dialog id="historyDialog"><div class="modal-head"><h2>Cotizaciones guardadas</h2><button class="remove" data-close="historyDialog" aria-label="Cerrar">×</button></div><div class="modal-body history-scroll" id="historyList"></div><div class="modal-actions"><button class="btn btn-out" data-close="historyDialog">Cerrar</button></div></dialog>
+<dialog id="historyDialog"><div class="modal-head"><h2>Historial y fichas de referencia</h2><button class="remove" data-close="historyDialog" aria-label="Cerrar">×</button></div><div class="modal-body history-scroll" id="historyList"></div><div class="modal-actions"><button class="btn btn-out" data-close="historyDialog">Cerrar</button></div></dialog>
 <dialog id="manualDialog"><div class="modal-head"><h2>Agregar ítem manual</h2><button class="remove" data-close="manualDialog" aria-label="Cerrar">×</button></div><form id="manualForm"><div class="modal-body"><label><span class="label">Descripción</span><input class="field" id="manualDescription" required placeholder="Ej.: Aceite de motor"></label><div class="adjustments"><label><span class="label">Cantidad</span><input class="field" id="manualQty" type="number" min="0.1" step="0.1" value="1" required></label><label><span class="label">Precio unitario ($)</span><input class="field" id="manualPrice" type="number" min="0" step=".01" placeholder="Sin precio"></label></div><p>El ítem manual no tiene stock vinculado al Excel.</p></div><div class="modal-actions"><button type="button" class="btn btn-out" data-close="manualDialog">Cancelar</button><button class="btn btn-primary" type="submit">Agregar</button></div></form></dialog>
 <dialog id="shareDialog"><div class="modal-head"><h2>Compartir presupuesto</h2><button class="remove" data-close="shareDialog" aria-label="Cerrar">×</button></div><div class="modal-body"><label><span class="label">Mensaje para el cliente</span><textarea id="shareText" class="field" style="width:100%;min-height:170px;resize:vertical"></textarea></label></div><div class="modal-actions share-actions"><button class="btn btn-out" id="copyText">Copiar mensaje</button><button class="btn btn-out" id="sharePdf">Compartir PDF</button><button class="btn btn-primary" id="openWhatsapp">Abrir WhatsApp</button></div></dialog>
 <dialog id="imageDialog"><div class="modal-head"><h2>Presupuesto como imagen</h2><button class="remove" data-close="imageDialog" aria-label="Cerrar">×</button></div><div class="modal-body"><p>Tu navegador no permitió copiar la imagen. Podés compartirla o descargarla para adjuntarla en WhatsApp.</p><img id="imagePreview" alt="Presupuesto completo de Lubricentro Esquiú" style="display:block;width:100%;max-height:55vh;object-fit:contain;border:1px solid #dce2e7"></div><div class="modal-actions"><button class="btn btn-out" id="downloadImage">Descargar PNG</button><button class="btn btn-primary" id="shareImage" hidden>Compartir imagen</button></div></dialog><dialog id="pdfDialog"><div class="modal-head"><h2>Opciones del PDF</h2><button class="remove" data-close="pdfDialog" aria-label="Cerrar">×</button></div><div class="modal-body pdf-buttons"><button class="btn btn-primary" id="copyPdf">Copiar archivo PDF</button><button class="btn btn-out" id="nativeSharePdf">Compartir archivo PDF</button><button class="btn btn-out" id="printQuote">Imprimir</button><p>Si tu navegador no admite copiar o compartir archivos PDF, se descargará el archivo.</p></div></dialog>
@@ -70,7 +71,7 @@
 <dialog id="kitListDialog"><div class="modal-head"><h2>Fichas de service guardadas</h2><button class="remove" data-close="kitListDialog" aria-label="Cerrar">×</button></div><div class="modal-body history-scroll"><div id="kitList" class="kit-cards"></div></div><div class="modal-actions"><button class="btn btn-out" data-close="kitListDialog">Cerrar</button></div></dialog>
 <div class="toast" id="toast" role="status"></div><section class="print-sheet" id="printSheet"></section><link rel="preload" as="image" href="logo-esquiu-pdf.jpg"><link rel="preload" as="image" href="chad-esquiu-pdf.jpg">
 
-<script src="quote-data.js"></script><script src="quote-pdf.js"></script>
+<script src="quote-data.js"></script><script src="quote-pdf.js"></script><script src="vehicle-gallery.js?v=20261230"></script>
 <script>
 (async () => {
 const $=id=>document.getElementById(id);
@@ -105,7 +106,9 @@ $('catalogFile').addEventListener('change',async e=>{
 });
 $('catalogFileBtn').onclick=()=>$('catalogFile').click();
 $('catalogStatus').textContent=central?'Catálogo central de Firebase: '+privateBundle.inventory.length+' artículos · '+privateBundle.presets.length+' fichas.':(cloudError?'No se pudo conectar a Firebase. ':'')+(privateBundle.inventory.length?'Catálogo local de respaldo: '+privateBundle.inventory.length+' artículos':'Cargá el archivo privado de Esquiú o cotizá manualmente.');
-$('catalogImportDetails').open=true;
+$('catalogDataBar').dataset.central=String(central);
+$('catalogSummary').textContent=central?privateBundle.inventory.length+' artículos · '+privateBundle.presets.length+' fichas en Firebase':(privateBundle.inventory.length?'Catálogo de respaldo · '+privateBundle.inventory.length+' artículos':'Catálogo privado no disponible');
+$('catalogImportDetails').open=!central;
 $('catalogFileBtn').hidden=central;
 
 
@@ -166,8 +169,8 @@ function resetQuote(){if(items.length&&!confirm('¿Empezar una nueva cotización
 $('newQuote').onclick=resetQuote;
 function saveQuote(){const t=calculations();if(!items.length||t.missing)return;const history=parseLocal('esquiu_history_v1',[]);if(!activeId)activeId=String(history.reduce((m,q)=>Math.max(m,Number(q.id)||0),0)+1).padStart(4,'0');const q={id:activeId,created:new Date().toISOString(),items:JSON.parse(JSON.stringify(items)),meta:getMeta(),total:t.total,selectedVehicle};const index=history.findIndex(x=>x.id===activeId);if(index>=0)history[index]=q;else history.unshift(q);if(saveLocal('esquiu_history_v1',history)){persist();updateTotals();toast('Cotización '+activeId+' guardada')}else toast('No se pudo guardar en este navegador')}
 $('saveQuote').onclick=saveQuote;
-function openHistory(){const history=parseLocal('esquiu_history_v1',[]);$('historyList').innerHTML=history.length?history.map(q=>'<div class="history-row"><div><b>Presupuesto '+esc(q.id)+' · '+esc(q.meta.customer||'Sin cliente')+'</b><small>'+esc(q.meta.plate||q.meta.vehicle||'Sin vehículo')+' · '+esc(new Date(q.created).toLocaleDateString('es-AR'))+'</small></div><div class="history-total">'+money(q.total)+'</div><button class="btn btn-out" data-load="'+esc(q.id)+'">Abrir</button></div>').join(''):'<p>Todavía no hay cotizaciones guardadas. Armá un presupuesto y presioná Guardar.</p>';$('historyDialog').showModal()}
-$('historyList').addEventListener('click',e=>{let btn=e.target.closest('[data-load]');if(!btn)return;const q=parseLocal('esquiu_history_v1',[]).find(q=>q.id===btn.dataset.load);if(!q)return;if(items.length&&activeId!==q.id&&!confirm('¿Abrir este presupuesto y reemplazar el borrador actual?'))return;items=q.items;activeId=q.id;selectedVehicle=q.selectedVehicle||null;$('vehicleContext').hidden=true;if(selectedVehicle)showContext(selectedVehicle);for(const f of fields)$(f).value=q.meta[f]??(['labor','discount'].includes(f)?'0':'');$('historyDialog').close();renderItems();persist();$('quotePanel').scrollIntoView({block:'start',behavior:'smooth'})});
+function openHistory(){const history=parseLocal('esquiu_history_v1',[]);$('historyList').innerHTML='<h3 class="history-section-title">Cotizaciones guardadas ('+history.length+') · Este navegador</h3>'+(history.length?history.map(q=>'<div class="history-row"><div><b>Presupuesto '+esc(q.id)+' · '+esc(q.meta.customer||'Sin cliente')+'</b><small>'+esc(q.meta.plate||q.meta.vehicle||'Sin vehículo')+' · '+esc(new Date(q.created).toLocaleDateString('es-AR'))+'</small></div><div class="history-total">'+money(q.total)+'</div><button class="btn btn-out" data-load="'+esc(q.id)+'">Abrir</button></div>').join(''):'<p>Todavía no hay presupuestos guardados. Armá uno y presioná Guardar.</p>')+'<h3 class="history-section-title">Fichas de referencia ALEGON ('+SERVICE_PRESETS.length+')</h3>'+(SERVICE_PRESETS.length?'<p>Presupuestos de referencia disponibles para volver a cotizar. No son nuevas ventas ni cotizaciones guardadas en este navegador.</p>'+SERVICE_PRESETS.map(k=>{const v=EsquiuVehicleGallery.gallery.find(x=>x.key===k[0]);return '<div class="history-row reference-row">'+photoMarkup(v)+'<div><b>'+esc(k[1])+'</b><small>Referencia: '+esc(k[3])+' · '+esc(presetPrice(k).label)+'</small></div><div class="history-total">'+esc(presetPrice(k).text)+'</div><button class="btn btn-out" data-history-preset="'+esc(k[0])+'">Cotizar</button></div>'}).join(''):'<p>No se cargaron fichas de referencia.</p>');$('historyDialog').showModal()}
+$('historyList').addEventListener('click',e=>{const ref=e.target.closest('[data-history-preset]');if(ref){if(loadPreset(ref.dataset.historyPreset))$('historyDialog').close();return}let btn=e.target.closest('[data-load]');if(!btn)return;const q=parseLocal('esquiu_history_v1',[]).find(q=>q.id===btn.dataset.load);if(!q)return;if(items.length&&activeId!==q.id&&!confirm('¿Abrir este presupuesto y reemplazar el borrador actual?'))return;items=q.items;activeId=q.id;selectedVehicle=q.selectedVehicle||null;$('vehicleContext').hidden=true;if(selectedVehicle)showContext(selectedVehicle);for(const f of fields)$(f).value=q.meta[f]??(['labor','discount'].includes(f)?'0':'');$('historyDialog').close();renderItems();persist();$('quotePanel').scrollIntoView({block:'start',behavior:'smooth'})});
 document.querySelectorAll('[data-nav]').forEach(btn=>btn.onclick=()=>{switch(btn.dataset.nav){case'history':openHistory();break;case'stock':showMode('products',true);$('catalogPanel').scrollIntoView({block:'start',behavior:'smooth'});break;case'quote':showMode('vehicles');$('catalogPanel').scrollIntoView({block:'start',behavior:'smooth'});break}});
 $('mHistory').onclick=openHistory;$('mQuote').onclick=()=>$('quotePanel').scrollIntoView({block:'start',behavior:'smooth'});
 function buildPrint(){const t=calculations(),m=getMeta();const historical=items.some(i=>i.priceOrigin==='historical');const preset=items.some(i=>i.preset);const today=new Date().toLocaleDateString('es-AR');
@@ -229,9 +232,15 @@ function showContext(v){
  context.innerHTML='<b>'+esc(vehicleLabel(v))+'</b>'+(saved?'Ficha revisada por el usuario disponible. Volvé a verificar la aplicación si cambió alguna versión.':'Coincidencias por descripción del modelo, no compatibilidad confirmada. Buscá los códigos exactos en el catálogo técnico.')+(saved?'<div class="context-buttons"><button class="btn btn-primary" id="loadCurrentKit">Cargar ficha de service</button></div>':'<div class="context-buttons"><button class="btn btn-out" id="checkVehicleSources">Consultar catálogos</button></div>');
  if(saved)$('loadCurrentKit').onclick=()=>loadKit(saved.key);else $('checkVehicleSources').onclick=()=>{$('vehicleDialog').showModal()};
 }
-$('vehicleSearch').onclick=()=>{if(selectedVehicle)setVehicleFields(selectedVehicle);$('vehicleDialog').showModal()};
+let galleryPending=false;
+$('vehicleSearch').onclick=()=>{galleryPending=false;if(selectedVehicle)setVehicleFields(selectedVehicle);else $('vehicleForm').reset();$('vehicleDialog').showModal()};
+$('vehicleDialog').addEventListener('close',()=>{galleryPending=false});
 $('vehicleForm').onsubmit=e=>{
  e.preventDefault();const v={brand:$('vBrand').value.trim(),model:$('vModel').value.trim(),year:$('vYear').value,engine:$('vEngine').value.trim()};if(!v.brand||!v.model||!v.engine)return;
+ if(galleryPending&&(items.length||activeId)&&normalize($('vehicle').value)!==normalize(vehicleLabel(v))){
+  if(!confirm('¿Empezar un presupuesto para este vehículo? Se reemplazará el borrador actual.'))return;
+  items=[];activeId=null;for(const f of fields)$(f).value=['labor','discount'].includes(f)?'0':'';renderItems();
+ }
  selectedVehicle=v;$('vehicle').value=vehicleLabel(v);$('brandFilter').value='';$('stockFilter').value='';$('search').value=v.model;filterCatalog();showMode('products');showContext(v);persist();$('vehicleDialog').close();toast('Candidatos por descripción, no validados')
 };
 $('saveKit').onclick=()=>{
@@ -249,9 +258,9 @@ $('kitForm').onsubmit=e=>{
  const kits=allKits(),key=vehicleKey(selectedVehicle),record={key,vehicle:selectedVehicle,items:items.map(i=>({...i})),oil,liters,source,verified:new Date().toISOString()};if(oil&&liters&&$('kitIncludeOil').checked&&!record.items.some(i=>i.key.startsWith('oilkit'))){record.items.push({key:'oilkit'+Date.now(),id:null,code:'',brand:'',desc:'Aceite motor — '+oil,stock:null,control:'',qty:Number(liters),price:null})}
  const index=kits.findIndex(k=>k.key===key);if(index>=0)kits[index]=record;else kits.unshift(record);
  if(!saveLocal('esquiu_vehicle_kits_v1',kits)){toast('No se pudo guardar la ficha');return}
- $('kitDialog').close();showContext(selectedVehicle);toast('Ficha guardada en este navegador')
+ $('kitDialog').close();showContext(selectedVehicle);renderPresets();toast('Ficha guardada en este navegador')
 };
-function listKits(){const kits=allKits();$('kitList').innerHTML=kits.length?kits.map(k=>'<article class="kit-card"><h3>'+esc(vehicleLabel(k.vehicle))+'</h3><p>'+k.items.length+' artículos · '+(k.oil?'Aceite: '+esc(k.oil)+' · '+esc(k.liters)+' L':'Aceite pendiente de verificar')+'</p><p>Fuente: '+esc(k.source)+'</p><button class="btn btn-primary" data-load-kit="'+esc(k.key)+'">Cargar ficha</button></article>').join(''):'<p>Todavía no hay fichas guardadas. Buscá un vehículo, revisá las referencias con el catálogo técnico y guardá una ficha.</p>';$('kitListDialog').showModal()}
+function listKits(subset){const kits=Array.isArray(subset)?subset:allKits();$('kitList').innerHTML=kits.length?kits.map(k=>'<article class="kit-card"><h3>'+esc(vehicleLabel(k.vehicle))+'</h3><p>'+k.items.length+' artículos · '+(k.oil?'Aceite: '+esc(k.oil)+' · '+esc(k.liters)+' L':'Aceite pendiente de verificar')+'</p><p>Fuente: '+esc(k.source)+'</p><button class="btn btn-primary" data-load-kit="'+esc(k.key)+'">Cargar ficha</button></article>').join(''):'<p>Todavía no hay fichas guardadas. Buscá un vehículo, revisá las referencias con el catálogo técnico y guardá una ficha.</p>';$('kitListDialog').showModal()}
 $('savedKits').onclick=listKits;
 $('kitList').addEventListener('click',e=>{const btn=e.target.closest('[data-load-kit]');if(btn)loadKit(btn.dataset.loadKit)})
 function loadKit(key){
@@ -265,11 +274,64 @@ function loadKit(key){
  if($('kitListDialog').open)$('kitListDialog').close();toast('Ficha cargada · verificá stock y precios')
 }
 
-function renderPresets(){$('presetCount').textContent=SERVICE_PRESETS.length+' fichas';const q=normalize($('presetSearch').value).trim();const tokens=q.split(/\s+/).filter(Boolean);const matches=SERVICE_PRESETS.filter(k=>tokens.every(t=>normalize(k[1]+' '+k[2]).includes(t)));$('presetGrid').innerHTML=matches.length?matches.map(k=>'<button class="preset-card" data-preset="'+k[0]+'"><span><strong>'+esc(k[1])+'</strong><small>'+k[4][0][1].toLocaleString('es-AR')+' L · '+(k[0].startsWith('hilux')?'Kit de 4 filtros':k[0]==='partner'?'Kit de 3 filtros':'2 filtros')+'</small></span><b>+</b></button>').join(''):'<div class="preset-empty">No hay ficha para ese modelo. Usá Buscar por vehículo para identificarlo.</div>';}
+function photoMarkup(v){
+ const photo=EsquiuVehicleGallery.photo(v?.tile);
+ if(!photo)return '<div class="vehicle-art no-photo" aria-hidden="true"><span class="photo-fallback">Service</span></div>';
+ return '<div class="vehicle-art sheet-'+photo.sheet+'" aria-hidden="true"><span class="vehicle-photo" style="--photo-x:'+photo.x+'%;--photo-y:'+photo.y+'%"></span></div>';
+}
+function presetPrice(k){
+ const rows=presetItems(k), missing=rows.some(i=>i.price===null||!Number.isFinite(i.price));
+ if(missing)return {text:'A confirmar',label:'Precio pendiente',missing:true};
+ return {text:money(rows.reduce((sum,i)=>sum+i.qty*i.price,0)),label:rows.some(i=>i.priceOrigin==='historical')?'Precio histórico / ref.':'Total de referencia',missing:false};
+}
+function localGalleryKits(v){
+ if(!v)return [];
+ return allKits().filter(k=>compact(k.vehicle?.brand)===compact(v.brand)&&compact(k.vehicle?.model)===compact(v.model)&&compact(k.vehicle?.engine)===compact(v.engine));
+}
+let galleryFilter='all';
+function renderPresets(){
+ const entries=EsquiuVehicleGallery.entries(SERVICE_PRESETS).map(e=>({...e,local:e.preset?[]:localGalleryKits(e.visual)}));
+ const hasFicha=e=>!!e.preset||e.local.length>0,ready=entries.filter(hasFicha).length;
+ const q=normalize($('presetSearch').value).trim(),tokens=q.split(/\s+/).filter(Boolean);
+ const matches=entries.filter(e=>(galleryFilter==='all'||(galleryFilter==='ready'?hasFicha(e):!hasFicha(e)))&&tokens.every(t=>normalize(e.title+' '+e.aliases+' '+(e.visual?.brand||'')+' '+(e.visual?.model||'')+' '+(e.visual?.engine||'')).includes(t)));
+ const counts={all:entries.length,ready,pending:entries.length-ready};
+ for(const b of document.querySelectorAll('[data-gallery-filter]')){
+  const f=b.dataset.galleryFilter,labels={all:'Todos',ready:'Con ficha',pending:'Por completar'};
+  b.textContent=labels[f]+' ('+counts[f]+')';b.setAttribute('aria-pressed',String(f===galleryFilter));
+ }
+ $('presetCount').textContent=matches.length+' de '+entries.length+' vehículos';
+ $('presetGrid').innerHTML=matches.length?matches.map(e=>{
+  const k=e.preset,v=e.visual,known=!!k||e.local.length>0,p=k?presetPrice(k):null;
+  let subtitle=v?.engine||'Año y motor a confirmar';
+  if(k){const oil=k[4].find(r=>r[6]===true),count=k[4].length-(oil?1:0);const contents=k[0].startsWith('hilux')?'Kit de 4 filtros':k[0]==='partner'?'Kit de 3 filtros':count+' artículo'+(count!==1?'s':'');subtitle=(oil?oil[1].toLocaleString('es-AR')+' L · ':'')+contents+(v?.engine?' · '+v.engine:'')}
+  else if(e.local.length)subtitle=v.engine+' · '+e.local.length+' ficha(s) local(es)';
+  const label=k?'Ficha de referencia':e.local.length?'Ficha local':'Por completar';
+  const value=p?p.text:e.local.length?'Ver ficha':'Preparar ficha';
+  const detail=[e.title,label,subtitle,p?.label,value].filter(Boolean).join(', ');
+  return '<button type="button" class="preset-card'+(known?'':' pending')+'" data-'+(k?'preset':e.local.length?'gallery-local':'gallery-pending')+'="'+esc(e.key)+'" aria-label="'+esc(detail)+'">'+photoMarkup(v)+'<span class="vehicle-info"><span class="vehicle-status"><i></i>'+label+'</span><strong>'+esc(e.title)+'</strong><small>'+esc(subtitle)+'</small><span class="vehicle-bottom"><span class="vehicle-price'+(!p||p.missing?' pending-text':'')+'" title="'+esc(p?.label||'')+'">'+(p&&!p.missing?'<span class="price-prefix">Total ref.</span>':'')+esc(value)+'</span><b class="vehicle-cta" aria-hidden="true">'+(known?'+':'→')+'</b></span></span></button>';
+ }).join(''):'<div class="preset-empty">No hay coincidencias. Probá otro modelo o usá Otro vehículo.</div>';
+ markSelectedCard();
+}
+function markSelectedCard(){const key=items?.find(i=>i.preset)?.preset;for(const b of $('presetGrid').querySelectorAll('[data-preset]'))b.classList.toggle('is-selected',b.dataset.preset===key)}
+function startGalleryVehicle(key){
+ const v=EsquiuVehicleGallery.gallery.find(x=>x.key===key&&x.candidate);if(!v)return;
+ galleryPending=true;$('vehicleForm').reset();
+ setVehicleFields({brand:v.brand,model:v.model,year:'',engine:v.engine});
+ $('vehicleDialog').showModal();
+ $('vYear').focus();
+}
 function presetItems(k){return k[4].map(r=>{const [id,qty,hist,brand,desc,code,isOil]=r,p=byId.get(String(id));const hasPrice=p&&p.price!==null&&p.price!==undefined&&Number(p.price)>0;return {key:'p'+id,id,qty,isOil:!!isOil,code:p?.code||code,brand:p?.brand||brand,desc:p?.desc||desc,stock:p?.qty??null,control:p?.control||'',price:hasPrice?Number(p.price):hist,priceOrigin:hasPrice?'catalog':'historical',preset:k[0]}})}
-function loadPreset(key){const k=SERVICE_PRESETS.find(k=>k[0]===key);if(!k)return;if(items.length&&!confirm('¿Reemplazar los artículos del presupuesto actual con este service?'))return;items=presetItems(k);activeId=null;selectedVehicle=null;$('vehicleContext').hidden=true;$('vehicle').value=k[1];$('labor').value='0';$('discount').value='0';$('notes').value='Service según presupuesto anterior. Confirmar año, motorización, aplicación de filtros y especificación de aceite.';updatePresetNotice();renderItems();persist();toast('Service cargado: '+k[1]);$('quotePanel').scrollIntoView({block:'start',behavior:'smooth'})}
-function updatePresetNotice(){const k=SERVICE_PRESETS.find(k=>items.some(i=>i.preset===k[0]));const e=$('presetNotice');e.hidden=!k;if(k)e.textContent='Ficha de '+k[1]+' · Referencia ALEGON: '+k[3]+'. Mano de obra no sumada por separado. Confirmar versión, aplicación, precios y disponibilidad.';}
-$('presetSearch').addEventListener('input',renderPresets);$('presetGrid').addEventListener('click',e=>{const b=e.target.closest('[data-preset]');if(b)loadPreset(b.dataset.preset)});renderPresets();
+function loadPreset(key){const k=SERVICE_PRESETS.find(k=>k[0]===key);if(!k)return false;if(items.length&&!confirm('¿Reemplazar los artículos del presupuesto actual con este service?'))return false;items=presetItems(k);activeId=null;selectedVehicle=null;$('vehicleContext').hidden=true;$('vehicle').value=k[1];$('labor').value='0';$('discount').value='0';$('notes').value='Service según presupuesto anterior. Confirmar año, motorización, aplicación de filtros y especificación de aceite.';updatePresetNotice();renderItems();persist();toast('Service cargado: '+k[1]);$('quotePanel').scrollIntoView({block:'start',behavior:'smooth'});return true}
+function updatePresetNotice(){const k=SERVICE_PRESETS.find(k=>items.some(i=>i.preset===k[0]));const e=$('presetNotice');e.hidden=!k;markSelectedCard();if(k)e.textContent='Ficha de '+k[1]+' · Referencia ALEGON: '+k[3]+'. Mano de obra no sumada por separado. Confirmar versión, aplicación, precios y disponibilidad.';}
+$('presetSearch').addEventListener('input',renderPresets);
+for(const b of document.querySelectorAll('[data-gallery-filter]'))b.addEventListener('click',()=>{galleryFilter=b.dataset.galleryFilter;renderPresets()});
+$('presetGrid').addEventListener('click',e=>{
+ const b=e.target.closest('[data-preset],[data-gallery-local],[data-gallery-pending]');if(!b)return;
+ if(b.dataset.preset)loadPreset(b.dataset.preset);
+ else if(b.dataset.galleryLocal){const v=EsquiuVehicleGallery.gallery.find(x=>x.key===b.dataset.galleryLocal);listKits(localGalleryKits(v))}
+ else startGalleryVehicle(b.dataset.galleryPending);
+});
+renderPresets();
 const draft=parseLocal('esquiu_quote_v1',null);if(draft){items=(draft.items||[]).map(i=>i.price===null&&i.id!=null&&byId.has(String(i.id))?{...i,price:byId.get(String(i.id)).price}:i);activeId=draft.activeId;selectedVehicle=draft.selectedVehicle||null;for(const f of fields)$(f).value=draft.meta?.[f]??(['labor','discount'].includes(f)?'0':'')}
 filterCatalog();renderItems();updatePresetNotice();if(selectedVehicle){showContext(selectedVehicle);showMode('products')}
 })();
