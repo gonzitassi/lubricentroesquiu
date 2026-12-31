@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#151619"/>
 <title>Lubricentro Esquiú | Cambio de aceite, filtros y turnos</title>
 <meta name="description" content="Cambio de aceite y filtros en Villa Esquiú, Córdoba. Cotizá tu service, reservá un turno y consultá Mi Libretito."/>
-<link rel="stylesheet" href="assets/landing.css?v=20261231-marcas"/>
+<link rel="stylesheet" href="assets/landing.css?v=20261231-mobile"/>
 <link rel="apple-touch-icon" sizes="180x180" href="assets/lubricentro-icon-180.png"/>
 <link rel="icon" type="image/png" sizes="180x180" href="assets/lubricentro-icon-180.png"/>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
@@ -389,7 +389,7 @@ input,select,textarea,button{font-family:'DM Sans',sans-serif;}
 
 <!-- ═══════════ LANDING ═══════════ -->
 <main class="page active" id="pgLanding">
-  <div class="site-info-bar">Villa Esquiú, Córdoba <span aria-hidden="true">·</span> Lun a vie 8–13 y 15:30–19 h <span aria-hidden="true">·</span> Sáb 8–13 h</div>
+  <div class="site-info-bar"><span class="site-info-location">Villa Esquiú, Córdoba</span> <span class="site-info-divider" aria-hidden="true">·</span> <span class="site-info-hours">Lun a vie 8–13 y 15:30–19 h <span aria-hidden="true">·</span> Sáb 8–13 h</span></div>
   <header class="site-header">
     <div class="site-wrap site-nav">
       <a href="#pgLanding" aria-label="Lubricentro Esquiú, inicio"><img src="assets/lubricentro-logo-transparent.png" alt="Lubricentro Esquiú"></a>
@@ -434,6 +434,7 @@ input,select,textarea,button{font-family:'DM Sans',sans-serif;}
   <section class="site-section site-light site-vehicles" id="servicios" aria-labelledby="vehicles-title">
     <div class="site-wrap">
       <h2 id="vehicles-title">Promos para tu vehículo</h2>
+      <p class="mobile-swipe-hint">Deslizá para ver más vehículos</p>
       <div class="vehicle-grid" id="vehicleGrid" tabindex="0" role="region" aria-roledescription="carrusel" aria-label="Fichas por vehículo">
         <article class="vehicle-card">
           <div class="vehicle-card-top">
@@ -675,6 +676,7 @@ input,select,textarea,button{font-family:'DM Sans',sans-serif;}
       </div>
       <div class="vehicle-controls" aria-label="Controles de fichas">
         <button class="site-action" type="button" aria-label="Ver fichas anteriores" aria-controls="vehicleGrid">←</button>
+        <span class="vehicle-position" id="vehiclePosition" aria-hidden="true"></span>
         <button class="site-action" type="button" aria-label="Ver fichas siguientes" aria-controls="vehicleGrid">→</button>
       </div>
       <div class="vehicle-all"><button class="site-action" type="button" id="vehicleAll" aria-controls="vehicleGrid" aria-expanded="false">Ver todas las promos</button></div>
@@ -935,6 +937,7 @@ function initializeVehicleCarousel() {
   const grid = document.getElementById("vehicleGrid");
   const cards = Array.from(grid.children);
   const allButton = document.getElementById("vehicleAll");
+  const positionLabel = document.getElementById("vehiclePosition");
   if (!cards.length) return;
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   let active = 0;
@@ -946,6 +949,7 @@ function initializeVehicleCarousel() {
 
   function show(index) {
     active = (index + cards.length) % cards.length;
+    if (positionLabel) positionLabel.textContent = (active + 1) + " / " + cards.length;
     nextAdvance = Date.now() + 6000;
     cards.forEach((card, position) => {
       const offset = position - active;
