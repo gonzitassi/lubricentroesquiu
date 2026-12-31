@@ -136,7 +136,7 @@
 .site-info-bar span { padding: 0 .32rem; }
 .site-hero {
   text-align: center;
-  padding: clamp(4.5rem, 10vw, 9rem) 0 clamp(3.5rem, 7vw, 6.5rem);
+  padding: clamp(4.5rem, 10vw, 9rem) 0 clamp(3.5rem, 6vw, 5.25rem);
   background: linear-gradient(0deg, #101113f7, #10111362 72%), url('lubri-local-portada.webp') 50% center / cover no-repeat, #242326;
 }
 .site-hero h1 { margin: .75rem auto 0; font-size: clamp(3rem, 8vw, 7rem); }
@@ -280,16 +280,23 @@
 @media (max-width: 1050px) {
   .vehicle-grid.coverflow:not(.all-cards) .vehicle-card { width: min(370px, 78vw); }
 }
-.site-section.site-brands { background: white; text-align: center; padding-block: clamp(44px, 5vw, 84px); border-color: #eeeef0; }
-.site-brands .site-wrap { width: min(100%, 1550px); }
-.site-brands #brands-title { display: inline-block; padding: 12px 19px; border-radius: 99px; background: #f1f1f3; color: #55555e; font: 700 13px/1.2 system-ui, sans-serif; text-transform: uppercase; letter-spacing: .12em; }
-.brand-window { overflow: hidden; margin: clamp(28px, 3vw, 46px) 0 clamp(36px, 4vw, 68px); }
-.site-brands .brand-window ul { display: flex; width: max-content; gap: 0; margin: 0; }
-.site-brands .brand-window li { flex: none; width: clamp(158px, 16vw, 275px); background: transparent; border: 0; padding: 0 1.3rem; }
+.site-section.site-brands { background: #fff; text-align: center; padding-block: 9px 12px; border-color: #eeeef0; }
+.site-brands .site-wrap { width: min(100%, 1920px); }
+.brand-strip-header { position: relative; display: flex; align-items: center; justify-content: center; min-height: 30px; margin-inline: clamp(12px, 3vw, 36px); }
+.site-brands #brands-title { margin: 0; padding: 6px 12px; border-radius: 99px; background: #f1f1f3; color: #55555e; font: 700 clamp(10px, 1vw, 12px)/1.2 system-ui, sans-serif; text-transform: uppercase; letter-spacing: .09em; }
+.brand-motion-toggle { position: absolute; right: 0; border: 0; background: transparent; color: #55555e; font: 600 12px/1.2 system-ui, sans-serif; cursor: pointer; padding: 7px 4px; }
+.brand-motion-toggle[hidden] { display: none; }
+.brand-window { overflow-x: auto; margin: 5px 0 0; }
+.brand-window:has(.rolling) { overflow: hidden; }
+.site-brands .brand-window ul { display: flex; width: max-content; gap: 0; margin: 0; padding: 0; }
+.site-brands .brand-window li { flex: none; width: clamp(158px, 16vw, 275px); min-height: 68px; background: transparent; border: 0; padding: 0 1.3rem; }
 .site-brands .brand-window img { width: 100%; max-width: 212px; height: clamp(44px, 4vw, 68px); }
-@keyframes brand-slide { to { transform: translateX(-50%); } }
+@keyframes brand-slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 .brand-window .rolling { animation: brand-slide 32s linear infinite; }
-.brand-window:hover .rolling { animation-play-state: paused; }
+.brand-window .rolling.brand-paused { animation-play-state: paused; }
+@media (hover:hover) { .brand-window:hover .rolling { animation-play-state: paused; } }
+.site-section.site-brand-features { background: #fff; }
+.site-brand-features .site-wrap { width: min(100%, 1550px); }
 .brand-features { margin-inline: 5%; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 22px; text-align: left; }
 .brand-features a, .brand-features button {
   padding: clamp(20px, 2.2vw, 36px); min-height: 218px; display: flex; flex-direction: column; justify-content: space-between;
@@ -304,7 +311,8 @@
 @media (max-width: 740px) { .brand-features { grid-template-columns: 1fr; gap: 14px; } .brand-features > :is(a,button) { min-height: 150px; } }
 @media (prefers-reduced-motion: reduce) {
   .brand-window .rolling { animation: none; }
-  .brand-window { overflow-x: auto; }
+  .brand-window:has(.rolling) { overflow-x: auto; }
+  .brand-motion-toggle { display: none; }
   .brand-window [aria-hidden] { display: none; }
   .brand-features > * { transition: none; }
 }
