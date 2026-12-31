@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#151619"/>
 <title>Lubricentro Esquiú | Cambio de aceite, filtros y turnos</title>
 <meta name="description" content="Cambio de aceite y filtros en Villa Esquiú, Córdoba. Cotizá tu service, reservá un turno y consultá Mi Libretito."/>
-<link rel="stylesheet" href="assets/landing.css"/>
+<link rel="stylesheet" href="assets/landing.css?v=20261231-marcas"/>
 <link rel="apple-touch-icon" sizes="180x180" href="assets/lubricentro-icon-180.png"/>
 <link rel="icon" type="image/png" sizes="180x180" href="assets/lubricentro-icon-180.png"/>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
@@ -413,6 +413,24 @@ input,select,textarea,button{font-family:'DM Sans',sans-serif;}
 
     </div>
   </section>
+  <section class="site-section site-light site-brands" aria-labelledby="brands-title">
+    <div class="site-wrap">
+      <div class="brand-strip-header">
+        <h2 id="brands-title">Las marcas que usamos</h2>
+        <button type="button" id="brandMotionToggle" class="brand-motion-toggle" aria-controls="brandTrack" hidden>Pausar</button>
+      </div>
+      <div class="brand-window"><ul id="brandTrack" aria-label="Marcas de aceites y filtros">
+        <li><img src="assets/marcas/shell-helix-wordmark.svg" alt="Shell Helix" loading="eager"></li>
+        <li><img src="assets/marcas/totalenergies.svg" alt="TotalEnergies" loading="eager"></li>
+        <li><img src="assets/marcas/elaion.png" alt="Elaion" loading="eager"></li>
+        <li><img src="assets/marcas/selenia.png" alt="Selenia" loading="eager"></li>
+        <li><img src="assets/marcas/mobil.svg" alt="Mobil" loading="eager"></li>
+        <li><img src="assets/marcas/wega.png" alt="Wega" loading="eager"></li>
+        <li><img src="assets/marcas/fram.png" alt="FRAM" loading="eager"></li>
+        <li><img src="assets/marcas/mann-filter.svg" alt="MANN-FILTER" loading="eager"></li>
+      </ul></div>
+    </div>
+  </section>
   <section class="site-section site-light site-vehicles" id="servicios" aria-labelledby="vehicles-title">
     <div class="site-wrap">
       <h2 id="vehicles-title">Promos para tu vehículo</h2>
@@ -662,19 +680,8 @@ input,select,textarea,button{font-family:'DM Sans',sans-serif;}
       <div class="vehicle-all"><button class="site-action" type="button" id="vehicleAll" aria-controls="vehicleGrid" aria-expanded="false">Ver todas las promos</button></div>
     </div>
   </section>
-  <section class="site-section site-light site-brands" aria-labelledby="brands-title">
+  <section class="site-section site-light site-brand-features" aria-label="Servicios y acceso">
     <div class="site-wrap">
-      <h2 id="brands-title">Las marcas que usamos</h2>
-      <div class="brand-window"><ul aria-label="Marcas de aceites y filtros">
-        <li><img src="assets/marcas/shell-helix-wordmark.svg" alt="Shell Helix" loading="lazy"></li>
-        <li><img src="assets/marcas/totalenergies.svg" alt="TotalEnergies" loading="lazy"></li>
-        <li><img src="assets/marcas/elaion.png" alt="Elaion" loading="lazy"></li>
-        <li><img src="assets/marcas/selenia.png" alt="Selenia" loading="lazy"></li>
-        <li><img src="assets/marcas/mobil.svg" alt="Mobil" loading="lazy"></li>
-        <li><img src="assets/marcas/wega.png" alt="Wega" loading="lazy"></li>
-        <li><img src="assets/marcas/fram.png" alt="FRAM" loading="lazy"></li>
-        <li><img src="assets/marcas/mann-filter.svg" alt="MANN-FILTER" loading="lazy"></li>
-      </ul></div>
       <div class="brand-features">
         <a href="#cotizar"><strong>Cambio de aceite y filtros</strong><span>Cotizar mi service →</span></a>
         <button type="button" onclick="go('pgClient')"><strong>Mi Libretito</strong><span>Ver mi historial →</span></button>
@@ -890,7 +897,7 @@ function initializeLandingMotion() {
       ], {duration: 490, delay, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards"});
     }
   }, {rootMargin: "0px 0px -3% 0px"});
-  landing.querySelectorAll(".site-hero .site-wrap > *, .site-section h2, .brand-features > *, .brand-window, .site-visit dl")
+  landing.querySelectorAll(".site-hero .site-wrap > *, .site-section:not(.site-brands) h2, .brand-features > *, .site-visit dl")
     .forEach(element => reveal.observe(element));
 
   hero.addEventListener("pointermove", event => {
@@ -905,15 +912,26 @@ function initializeLandingMotion() {
   });
 }
 
-function initializeVehicleCarousel() {
-  initializeLandingMotion();
-  const logos = document.querySelector(".brand-window ul");
+function initializeBrandCarousel() {
+  const logos = document.getElementById("brandTrack");
+  const toggle = document.getElementById("brandMotionToggle");
+  if (!logos || !toggle || logos.classList.contains("rolling")) return;
   for (const logo of Array.from(logos.children)) {
     const duplicate = logo.cloneNode(true);
     duplicate.setAttribute("aria-hidden", "true");
     logos.appendChild(duplicate);
   }
   logos.classList.add("rolling");
+  toggle.hidden = false;
+  toggle.addEventListener("click", () => {
+    const paused = logos.classList.toggle("brand-paused");
+    toggle.textContent = paused ? "Reanudar" : "Pausar";
+  });
+}
+
+function initializeVehicleCarousel() {
+  initializeBrandCarousel();
+  initializeLandingMotion();
   const grid = document.getElementById("vehicleGrid");
   const cards = Array.from(grid.children);
   const allButton = document.getElementById("vehicleAll");
